@@ -16,6 +16,8 @@ class CustomBuildHook(BuildHookInterface):
         if self.target_name == "sdist":
             return
 
+        build_data["pure_python"] = False
+        build_data["infer_tag"] = True
         output = self._build_extension()
         force_include = build_data.setdefault("force_include", {})
         if not isinstance(force_include, dict):
