@@ -1,15 +1,18 @@
 [project]
 name = "tree-sitter-clojure"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python packaging for the Clojure tree-sitter grammar"
 authors = [{ name = "juliancoffee", email = "lightdarkdaughter@gmail.com" }]
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-dependencies = ["tree-sitter>=0.25.2,<0.26"]
+dependencies = []
+
+[project.optional-dependencies]
+core = ["tree-sitter~=0.24"]
 
 [dependency-groups]
-dev = ["mypy>=2.1.0", "pytest>=8.0", "ruff>=0.15.17"]
+dev = ["mypy>=2.1.0", "pytest>=8.0", "ruff>=0.15.17", "tree-sitter>=0.25.2"]
 
 [build-system]
 requires = ["hatchling>=1.27.0"]
